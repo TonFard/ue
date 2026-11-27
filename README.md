@@ -62,9 +62,14 @@ Content/
 - 拾取：`DT_WeaponData` 的 `Kar98k` / `M1911` 行 + 对应的 `BP_*Pickup`，都摆在 Lvl_Shooter 出生点旁边
 - 烘焙工具：`C:\share\Kar98k_UE`（`fp_export.py` → `fp_bake.py` → `fp_write_anims.py`），换枪只改模型路径和动作名
 
+## 枪口焰
+
+`/Game/Kar98kFP/VFX/NS_Kar98k_MuzzleFlash`，挂在三把武器蓝图的 `muzzle_flash_system` 上（98K、消音 98K、M1911）。
+开火时由 `AARC9Weapon::PlayShotFx` 生成，挂在枪骨骼 `tag_flash` 上，寿命 0.04–0.09 s、3 个粒子、20 cm 左右。
+消音版不出枪口焰（代码里 `bSuppressed` 时跳过），要加消音器自己的小火苗就单独给消音版换系统。
+
 ## 已知待办
 
-- 枪口焰 Niagara 系统（材质 `M_MuzzleFlash` 已就绪，系统未调完）
 - 第三人称武器网格与持枪动画
 - 只烘焙了 idle / cycle / reload 三个动作，冲刺、开镜、检视还没做
 - ARC9 的 198 个 Lua 武器定义（伤害、配件、动画事件、音效表）尚未批量导入
