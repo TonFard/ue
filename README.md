@@ -38,6 +38,24 @@
 
 `rig_scale` 是按每把枪的 ARC9 手臂长度算出来的，换枪必须重算，不能套用。
 
+## ARC9 武器数据
+
+`SourceData/ARC9/arc9_weapons.{json,csv}` 是从 ARC9 的 198 个 Lua 里抽出来的 **87 把武器**的核心数值
+（伤害、射程、RPM、弹匣、后坐力、散布、开火模式、VM/WM 模型路径）。
+
+重新生成：
+
+```
+python -I Tools/arc9_lua_import.py <项目>/assets/ARC9/lua/weapons SourceData/ARC9
+```
+
+CSV 的列和 `arc9_weapons.json` 的字段一一对应，可以直接喂给 DataTable 或读取脚本。
+射程字段 `RangeMin_M` / `RangeMax_M` 已经换算成米（Lua 里是 `22 / ARC9.HUToM`，1 HU = 1 英寸）。
+
+没抽的东西：想抽配件表（`arc9/common/attachments_bulk/*.lua`）、动画事件帧（`SWEP.Animations`）、
+音效分层（`SWEP.ShootSound*` / `HideBones`）都还在 Lua 里，脚本只做了武器主表这一层。
+Kar98k 的 Lua 不在这个包里（只有 AX-50 / HDR / Rytec / SVD 四把狙），所以表里没有它。
+
 ## 目录
 
 ```
@@ -72,4 +90,4 @@ Content/
 
 - 第三人称武器网格与持枪动画
 - 只烘焙了 idle / cycle / reload 三个动作，冲刺、开镜、检视还没做
-- ARC9 的 198 个 Lua 武器定义（伤害、配件、动画事件、音效表）尚未批量导入
+- ARC9 配件表 / 动画事件帧 / 音效分层还没从 Lua 里抽（武器主表已经抽好，见上一节）

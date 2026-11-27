@@ -1,0 +1,88 @@
+Asset,Type,DisplayName,Class,Category,DamageMax,DamageMin,RangeMin_M,RangeMax_M,RPM,ClipSize,Recoil,RecoilKick,Spread,FireModes,ViewModel,WorldModel
+arc9_cod2019_ar_ak47,ar,AK-47,Assault Rifle,ARC9 - MW2019,35.0,30.0,22.0,28.0,545.0,30,1.5,1.2,0.0325,-1;1,models/weapons/cod2019/c_rif_ak47.mdl,models/weapons/cod2019/w_rif_ak47.mdl
+arc9_cod2019_ar_an94,ar,AN-94,Assault Rifle,ARC9 - MW2019,31.0,19.0,21.0,44.0,560.0,30,1.5,1.0,0.03,-1;2,models/weapons/cod2019/c_rif_an94.mdl,models/weapons/cod2019/w_rif_an94.mdl
+arc9_cod2019_ar_asval,ar,AS VAL,Assault Rifle,ARC9 - MW2019,27.0,23.0,31.0,32.0,896.0,20,1.1,2.0,0.02,-1;1,models/weapons/cod2019/c_rif_asval.mdl,models/weapons/cod2019/w_rif_asval.mdl
+arc9_cod2019_ar_cr56amax,ar,CR-56 AMAX,Assault Rifle,ARC9 - MW2019,31.0,24.0,24.0,29.0,632.0,30,1.3,1.3,0.03,-1;1,models/weapons/cod2019/c_rif_cr56amax.mdl,models/weapons/cod2019/w_rif_cr56amax.mdl
+arc9_cod2019_ar_fal,ar,FAL,Assault Rifle,ARC9 - MW2019,45.0,34.0,19.0,42.0,500.0,20,2.0,2.0,0.05,1;-1,models/weapons/cod2019/c_rif_fal.mdl,models/weapons/cod2019/w_rif_fal.mdl
+arc9_cod2019_ar_famas,ar,FR 5.56,Assault Rifle,ARC9 - MW2019,25.0,14.0,15.0,35.0,1100.0,30,1.5,1.5,0.03,3;1;-1,models/weapons/cod2019/c_rif_famas.mdl,models/weapons/cod2019/w_rif_famas.mdl
+arc9_cod2019_ar_grau556,ar,Grau 5.56,Assault Rifle,ARC9 - MW2019,28.0,18.0,27.0,32.0,732.0,30,1.2,2.0,0.035,-1;1,models/weapons/cod2019/c_rif_grau556.mdl,models/weapons/cod2019/w_rif_grau556.mdl
+arc9_cod2019_ar_kilo141,ar,Kilo 141,Assault Rifle,ARC9 - MW2019,28.0,20.0,24.0,32.0,750.0,30,1.2,2.0,0.03,-1;1,models/weapons/cod2019/c_rif_kilo141.mdl,models/weapons/cod2019/w_rif_kilo141.mdl
+arc9_cod2019_ar_m13,ar,M13,Assault Rifle,ARC9 - MW2019,24.0,19.0,30.0,34.0,895.5223880597015,30,1.3,1.5,0.03,-1;1,models/weapons/cod2019/c_rif_m13.mdl,models/weapons/cod2019/w_rif_m13.mdl
+arc9_cod2019_ar_m4,ar,M4A1,Assault Rifle,ARC9 - MW2019,26.0,13.0,11.0,43.0,811.0,30,1.2,2.0,0.03,-1;1,models/weapons/cod2019/c_rif_m4.mdl,models/weapons/cod2019/w_rif_m4a1.mdl
+arc9_cod2019_ar_oden,ar,Oden,Assault Rifle,ARC9 - MW2019,48.0,36.0,32.0,42.0,410.0,20,1.5,2.0,0.03,-1;1,models/weapons/cod2019/c_rif_oden.mdl,models/weapons/cod2019/w_rif_oden.mdl
+arc9_cod2019_ar_ram7,ar,RAM-7,Assault Rifle,ARC9 - MW2019,28.0,18.0,22.0,28.0,855.0,30,1.2,2.0,0.03,-1;1,models/weapons/cod2019/c_rif_ram7.mdl,models/weapons/cod2019/w_rif_ram7.mdl
+arc9_cod2019_ar_scar,ar,FN Scar 17,Assault Rifle,ARC9 - MW2019,36.0,17.0,22.0,49.0,571.0,20,1.2,2.5,0.03,-1;1,models/weapons/cod2019/c_rif_scar.mdl,models/weapons/cod2019/w_rif_scar.mdl
+arc9_cod2019_la_jokr,la,JOKR,Rocket Launcher,ARC9 - MW2019,,,,,300.0,1,3.0,3.0,0.02,-1;-1,models/weapons/cod2019/c_eq_jokr.mdl,models/weapons/cod2019/w_eq_jokr.mdl
+arc9_cod2019_la_m32,la,MGL-32,Grenade Launcher,ARC9 - MW2019,36.0,6.0,43.18,106.68,125.0,6,3.0,1.5,0.0325,1,models/weapons/cod2019/c_eq_m32.mdl,models/weapons/cod2019/w_eq_m32.mdl
+arc9_cod2019_la_pila,la,PILA,Rocket Launcher,ARC9 - MW2019,100.0,100.0,25.4,254.0,300.0,1,3.0,3.0,0.0,1,models/weapons/cod2019/c_eq_pila.mdl,models/weapons/cod2019/w_eq_pila.mdl
+arc9_cod2019_la_rpg,la,RPG-7,Rocket Launcher,ARC9 - MW2019,100.0,100.0,25.4,254.0,300.0,1,3.0,1.5,0.02,1,models/weapons/cod2019/c_eq_rpg.mdl,models/weapons/cod2019/w_eq_rpg.mdl
+arc9_cod2019_la_strela,la,Strela-P,Rocket Launcher,ARC9 - MW2019,,,,,300.0,1,2.0,3.0,0.02,1,models/weapons/cod2019/c_eq_strela.mdl,models/weapons/cod2019/w_eq_strela.mdl
+arc9_cod2019_lm_bruenmk9,lm,Bruen Mk9,Light Machine Gun,ARC9 - MW2019,28.0,20.0,20.0,50.0,750.0,100,1.5,2.0,0.05,-1,models/weapons/cod2019/c_lmg_bruenmk9.mdl,models/weapons/cod2019/w_lmg_bruenmk9.mdl
+arc9_cod2019_lm_finn,lm,FiNN,Light Machine Gun,ARC9 - MW2019,26.0,20.0,15.0,40.0,632.0,75,1.4,2.0,0.0325,-1,models/weapons/cod2019/c_lmg_finn.mdl,models/weapons/cod2019/w_lmg_finn.mdl
+arc9_cod2019_lm_holger,lm,Holger-26,Light Machine Gun,ARC9 - MW2019,28.0,12.0,20.0,47.0,704.0,100,1.2,1.6,0.0325,-1;1,models/weapons/cod2019/c_lmg_holger.mdl,models/weapons/cod2019/w_lmg_holger.mdl
+arc9_cod2019_lm_m91,lm,M91,Light Machine Gun,ARC9 - MW2019,32.0,25.0,25.0,35.0,666.0,100,2.0,2.0,0.065,-1,models/weapons/cod2019/c_lmg_m91.mdl,models/weapons/cod2019/w_lmg_m91.mdl
+arc9_cod2019_lm_mg34,lm,MG34,Light Machine Gun,ARC9 - MW2019,34.0,23.0,20.0,55.0,857.0,50,2.0,1.7,0.0325,-1,models/weapons/cod2019/c_lmg_mg34.mdl,models/weapons/cod2019/w_lmg_mg34.mdl
+arc9_cod2019_lm_minigun,lm,Minigun,Machine Guns,ARC9 - MW2019,50.0,18.0,5.0,100.0,1750.0,200,1.0,2.0,0.08,-1,models/weapons/cod2019/c_eq_minigun.mdl,models/weapons/cod2019/w_lmg_minigun.mdl
+arc9_cod2019_lm_pkm,lm,PKM,Light Machine Gun,ARC9 - MW2019,34.0,27.0,30.0,55.0,750.0,100,1.6,2.0,0.0325,-1,models/weapons/cod2019/c_lmg_pkm.mdl,models/weapons/cod2019/w_lmg_pkm.mdl
+arc9_cod2019_lm_raal,lm,RAAL,Light Machine Gun,ARC9 - MW2019,34.0,25.0,18.0,50.0,556.0,100,1.6,2.0,0.0325,-1,models/weapons/cod2019/c_lmg_raal.mdl,models/weapons/cod2019/w_lmg_raal.mdl
+arc9_cod2019_lm_sa86,lm,SA87,Light Machine Gun,ARC9 - MW2019,29.0,15.0,20.0,45.0,600.0,30,1.5,2.0,0.0325,-1;1,models/weapons/cod2019/c_lmg_sa86.mdl,models/weapons/cod2019/w_lmg_sa86.mdl
+arc9_cod2019_me_fist,me,Fist,Melee,ARC9 - MW2019,,,,,,-1,,,,1,models/weapons/cod2019/c_melee_fist.mdl,models/weapons/cod2019/c_melee_fist.mdl
+arc9_cod2019_me_knife,me,Knife,Melee,ARC9 - MW2019,,,,,,-1,,,,1,models/weapons/cod2019/c_melee_knife_oscar.mdl,models/weapons/cod2019/w_melee_knife_oscar.mdl
+arc9_cod2019_me_shield,me,Riot Shield,Melee,ARC9 - MW2019,,,,,,-1,,,,1,models/weapons/cod2019/c_eq_shield.mdl,models/weapons/cod2019/c_eq_shield.mdl
+arc9_cod2019_mm_crossbow,mm,Crossbow,Marksman Rifle,ARC9 - MW2019,150.0,90.0,25.4,152.4,375.0,1,4.0,5.0,0.0125,1,models/weapons/cod2019/c_eq_crossbow.mdl,models/weapons/cod2019/w_eq_crossbow.mdl
+arc9_cod2019_mm_kar98k,mm,Kar98k,Marksman Rifle,ARC9 - MW2019,96.0,60.0,30.0,49.0,200.0,5,4.0,3.0,0.05,1,models/weapons/cod2019/c_snip_kar98k.mdl,models/weapons/cod2019/w_snip_kar98k.mdl
+arc9_cod2019_mm_m14,mm,EBR-14,Marksman Rifle,ARC9 - MW2019,60.0,36.0,63.0,86.0,297.0,10,4.0,2.0,0.05,1,models/weapons/cod2019/c_snip_m14.mdl,models/weapons/cod2019/w_snip_m14.mdl
+arc9_cod2019_mm_mk2,mm,MK2 Carbine,Marksman Rifle,ARC9 - MW2019,90.0,70.0,24.0,25.0,300.0,6,2.0,3.0,0.05,1,models/weapons/cod2019/c_snip_mk2.mdl,models/weapons/cod2019/w_snip_mk2.mdl
+arc9_cod2019_mm_sks,mm,SKS,Marksman Rifle,ARC9 - MW2019,52.0,45.0,50.0,82.0,315.0,20,4.0,3.0,0.05,1,models/weapons/cod2019/c_snip_sks.mdl,models/weapons/cod2019/w_snip_sks.mdl
+arc9_cod2019_mm_spr208,mm,SP-R 208,Marksman Rifle,ARC9 - MW2019,94.0,50.0,44.0,73.0,328.0,5,4.0,3.0,0.05,1,models/weapons/cod2019/c_snip_spr208.mdl,models/weapons/cod2019/w_snip_spr208.mdl
+arc9_cod2019_nade_c4,nade,C4,Special Explosives,ARC9 - MW2019,,,,,,1,,,,1,models/weapons/cod2019/c_eq_c4.mdl,models/weapons/cod2019/w_eq_c4.mdl
+arc9_cod2019_nade_claymores,nade,Claymore,Proximity Explosive,ARC9 - MW2019,,,,,,1,,,0.0,1,models/weapons/cod2019/c_eq_claymore.mdl,models/weapons/w_eq_claymore.mdl
+arc9_cod2019_nade_decoy,nade,Decoy,Grenade,ARC9 - MW2019,,,,,,1,,,,1,models/weapons/cod2019/c_eq_decoy.mdl,models/weapons/cod2019/w_eq_frag_world.mdl
+arc9_cod2019_nade_drillcharge,nade,Drill Charge,Drilling Explosive,ARC9 - MW2019,,,,,,1,,,0.0,1,models/weapons/cod2019/c_eq_drill_charge.mdl,models/weapons/cod2019/w_eq_drill_charge.mdl
+arc9_cod2019_nade_flash,nade,Flashbang,Grenade,ARC9 - MW2019,,,,,,1,,,,1,models/weapons/cod2019/c_eq_flash.mdl,models/weapons/cod2019/w_eq_flash_world.mdl
+arc9_cod2019_nade_frag,nade,Frag,Grenade,ARC9 - MW2019,,,,,,1,,,,1,models/weapons/cod2019/c_eq_frag.mdl,models/weapons/cod2019/w_eq_frag_world.mdl
+arc9_cod2019_nade_gas,nade,Gas,Grenade,ARC9 - MW2019,,,,,,1,,,,1,models/weapons/cod2019/c_eq_gas.mdl,models/weapons/cod2019/w_eq_gas_world.mdl
+arc9_cod2019_nade_knife,nade,Throwing Knife,Throwable,ARC9 - MW2019,,,,,,1,,,,1,models/weapons/cod2019/c_eq_knife.mdl,models/weapons/cod2019/w_melee_knife_oscar.mdl
+arc9_cod2019_nade_landmines,nade,Landmine,Proximity Explosive,ARC9 - MW2019,,,,,,1,,,0.0,1,models/weapons/cod2019/c_eq_mine.mdl,models/weapons/w_eq_landmines.mdl
+arc9_cod2019_nade_molotov,nade,Molotov,Grenade,ARC9 - MW2019,,,,,,1,,,,1,models/weapons/cod2019/c_eq_molotov.mdl,models/weapons/cod2019/w_eq_molotov_world.mdl
+arc9_cod2019_nade_rock,nade,Rock,Throwable,ARC9 - MW2019,,,,,,1,,,0.03,1,models/weapons/cod2019/c_eq_rock.mdl,models/weapons/cod2019/w_eq_rock_world.mdl
+arc9_cod2019_nade_semtex,nade,Semtex,Grenade,ARC9 - MW2019,,,,,,1,,,,1,models/weapons/cod2019/c_eq_semtex.mdl,models/weapons/cod2019/w_eq_semtex_world.mdl
+arc9_cod2019_nade_smoke,nade,Smoke Nade,Grenade,ARC9 - MW2019,,,,,,1,,,,1,models/weapons/cod2019/c_eq_smoke.mdl,models/weapons/cod2019/w_eq_smoke_world.mdl
+arc9_cod2019_nade_snapshot,nade,Snapshot,Grenade,ARC9 - MW2019,,,,,,1,,,,1,models/weapons/cod2019/c_eq_snapshot.mdl,models/weapons/cod2019/w_eq_frag_world.mdl
+arc9_cod2019_nade_stun,nade,Stun,Grenade,ARC9 - MW2019,,,,,,1,,,,1,models/weapons/cod2019/c_eq_stun_grenade.mdl,models/weapons/cod2019/w_eq_flash_world.mdl
+arc9_cod2019_nade_thermite,nade,Thermite Stick,Grenade,ARC9 - MW2019,,,,,,1,,,,1,models/weapons/cod2019/c_eq_thermite2.mdl,models/weapons/cod2019/w_eq_thermite_world.mdl
+arc9_cod2019_nade_thermite_alt,nade,Thermite Nade,Grenade,ARC9 - MW2019,,,,,,1,,,,1,models/weapons/cod2019/c_eq_thermite.mdl,models/weapons/cod2019/w_eq_thermite_world.mdl
+arc9_cod2019_pi_357,pi,.357,Handgun,ARC9 - MW2019,77.0,52.0,25.0,32.0,168.0,6,2.0,6.0,0.0325,1,models/weapons/cod2019/c_pist_357.mdl,models/weapons/cod2019/w_pist_357.mdl
+arc9_cod2019_pi_357_akimbo,pi,mw19_weapon_akimbo,,ARC9 - MW2019,,,,,,12,,,,,models/weapons/cod2019/c_akimbo_357.mdl,
+arc9_cod2019_pi_50gs,pi,.50 GS,Handgun,ARC9 - MW2019,64.0,39.0,16.0,30.0,200.0,7,3.0,5.0,0.0325,1,models/weapons/cod2019/c_pist_50gs.mdl,models/weapons/cod2019/w_pist_50gs.mdl
+arc9_cod2019_pi_50gs_akimbo,pi,mw19_weapon_akimbo,,ARC9 - MW2019,,,,,,14,,,,,models/weapons/cod2019/c_akimbo_50gs.mdl,
+arc9_cod2019_pi_m19,pi,M19,Handgun,ARC9 - MW2019,26.0,18.0,10.0,28.0,600.0,17,1.1,1.36,0.02,1,models/weapons/cod2019/c_pist_m19.mdl,models/weapons/cod2019/w_pist_m19.mdl
+arc9_cod2019_pi_m1911,pi,1911,Handgun,ARC9 - MW2019,37.0,22.0,14.0,24.0,450.0,7,1.0,1.7,0.03,1,models/weapons/cod2019/c_pist_m1911.mdl,models/weapons/cod2019/w_pist_m1911.mdl
+arc9_cod2019_pi_m1911_akimbo,pi,mw19_weapon_akimbo,,ARC9 - MW2019,,,,,,14,,,,,models/weapons/cod2019/c_akimbo_m1911.mdl,
+arc9_cod2019_pi_m19_akimbo,pi,mw19_weapon_akimbo,,ARC9 - MW2019,,,,,,34,2.0,,,,models/weapons/cod2019/c_akimbo_m19.mdl,
+arc9_cod2019_pi_renetti,pi,Renetti,Handgun,ARC9 - MW2019,28.0,17.0,11.0,25.0,600.0,15,1.1,1.5,0.0325,1,models/weapons/cod2019/c_pist_renetti.mdl,models/weapons/cod2019/w_pist_renetti.mdl
+arc9_cod2019_pi_renetti_akimbo,pi,mw19_weapon_akimbo,,ARC9 - MW2019,,,,,,30,,,,,models/weapons/cod2019/c_akimbo_renetti.mdl,
+arc9_cod2019_pi_sykov,pi,Sykov,Handgun,ARC9 - MW2019,25.0,15.0,11.0,25.0,600.0,12,0.9,1.5,0.002,1,models/weapons/cod2019/c_pist_sykov.mdl,models/weapons/cod2019/w_pist_sykov.mdl
+arc9_cod2019_pi_sykov_akimbo,pi,mw19_weapon_akimbo,,ARC9 - MW2019,,,,,,24,,,,,models/weapons/cod2019/c_akimbo_sykov.mdl,
+arc9_cod2019_pi_x16,pi,X16,Handgun,ARC9 - MW2019,31.0,14.0,10.0,22.0,600.0,13,1.0,1.5,0.002,1,models/weapons/cod2019/c_pist_x16.mdl,models/weapons/cod2019/w_pist_x16.mdl
+arc9_cod2019_pi_x16_akimbo,pi,mw19_weapon_akimbo,,ARC9 - MW2019,,,,,,26,,,,,models/weapons/cod2019/c_akimbo_x16.mdl,
+arc9_cod2019_sh_725,sh,725,Shotgun,ARC9 - MW2019,132.0,51.0,20.0,40.0,560.0,2,4.0,4.0,0.075,1;1,models/weapons/cod2019/c_shot_725.mdl,models/weapons/cod2019/w_shot_725.mdl
+arc9_cod2019_sh_jak12,sh,JAK-12,Shotgun,ARC9 - MW2019,60.0,30.0,12.0,22.0,300.0,8,2.0,3.0,0.075,-1,models/weapons/cod2019/c_shot_jak12.mdl,models/weapons/cod2019/w_shot_jak12.mdl
+arc9_cod2019_sh_model680,sh,Model 680,Shotgun,ARC9 - MW2019,103.0,18.0,15.0,30.0,175.0,8,8.0,4.0,0.075,1,models/weapons/cod2019/c_shot_model680.mdl,models/weapons/cod2019/w_shot_model680.mdl
+arc9_cod2019_sh_origin12,sh,Origin-12,Shotgun,ARC9 - MW2019,90.0,30.0,13.0,22.0,300.0,8,5.0,5.0,0.1,1,models/weapons/cod2019/c_shot_origin12.mdl,models/weapons/cod2019/w_shot_origin12.mdl
+arc9_cod2019_sh_r90,sh,R9-0,Shotgun,ARC9 - MW2019,95.0,30.0,12.0,22.0,600.0,14,2.0,1.5,0.075,1,models/weapons/cod2019/c_shot_r90.mdl,models/weapons/cod2019/w_shot_r90.mdl
+arc9_cod2019_sh_vlk,sh,VLK Rogue,Shotgun,ARC9 - MW2019,110.0,30.0,12.0,20.0,300.0,8,4.0,2.0,0.075,1,models/weapons/cod2019/c_shot_vlk.mdl,models/weapons/cod2019/w_shot_vlk.mdl
+arc9_cod2019_sm_aug,sm,AUG,Submachine Gun,ARC9 - MW2019,25.0,18.0,13.0,30.0,769.0,25,1.3,1.5,0.03,-1;1,models/weapons/cod2019/c_smg_aug.mdl,models/weapons/cod2019/w_smg_aug.mdl
+arc9_cod2019_sm_bizon,sm,PP19 Bizon,Submachine Gun,ARC9 - MW2019,28.0,17.0,14.0,34.0,610.0,64,1.2,1.7,0.03,-1;1,models/weapons/cod2019/c_smg_bizon.mdl,models/weapons/cod2019/w_smg_bizon.mdl
+arc9_cod2019_sm_cx9,sm,CX-9,Submachine Gun,ARC9 - MW2019,24.0,11.0,13.0,23.0,1300.0,20,1.2,1.5,0.03,-1;1,models/weapons/cod2019/c_smg_evo.mdl,models/weapons/cod2019/w_smg_cx9.mdl
+arc9_cod2019_sm_iso,sm,ISO,Submachine Gun,ARC9 - MW2019,25.0,15.0,17.0,32.0,900.0,20,1.25,1.5,0.03,-1;1,models/weapons/cod2019/c_smg_iso.mdl,models/weapons/cod2019/w_smg_iso.mdl
+arc9_cod2019_sm_mp5,sm,MP5,Submachine Gun,ARC9 - MW2019,21.0,11.0,11.0,27.0,833.0,30,1.3,1.5,0.03,-1;1,models/weapons/cod2019/c_smg_mp5.mdl,models/weapons/cod2019/w_smg_mp5.mdl
+arc9_cod2019_sm_mp7,sm,MP7,Submachine Gun,ARC9 - MW2019,22.0,14.0,11.0,25.0,850.0,40,1.5,2.0,0.03,-1;1,models/weapons/cod2019/c_smg_mp7.mdl,models/weapons/cod2019/w_smg_mp7.mdl
+arc9_cod2019_sm_p90,sm,P90,Submachine Gun,ARC9 - MW2019,23.0,14.0,13.0,26.0,895.5223880597015,50,1.15,1.5,0.03,-1;1,models/weapons/cod2019/c_smg_p90.mdl,models/weapons/cod2019/w_smg_p90.mdl
+arc9_cod2019_sm_striker45,sm,Striker 45,Submachine Gun,ARC9 - MW2019,26.0,17.0,22.0,30.0,605.0,25,1.4,1.5,0.03,-1;1,models/weapons/cod2019/c_smg_striker45.mdl,models/weapons/cod2019/w_smg_striker45.mdl
+arc9_cod2019_sm_uzi,sm,Uzi,Submachine Gun,ARC9 - MW2019,29.0,17.0,15.0,36.0,603.0,32,1.1,1.5,0.03,-1;1,models/weapons/cod2019/c_smg_uzi.mdl,models/weapons/cod2019/w_smg_uzi.mdl
+arc9_cod2019_sm_vector,sm,Fennec,Submachine Gun,ARC9 - MW2019,23.0,15.0,13.0,22.0,1080.0,25,1.2,2.0,0.03,-1;1,models/weapons/cod2019/c_smg_vector.mdl,models/weapons/cod2019/w_smg_vector.mdl
+arc9_cod2019_sn_ax50,sn,AX-50,Sniper Rifle,ARC9 - MW2019,94.0,54.0,50.8,279.4,150.0,5,4.0,3.0,0.1,1,models/weapons/cod2019/c_snip_ax50.mdl,models/weapons/cod2019/w_snip_ax50.mdl
+arc9_cod2019_sn_hdr,sn,HDR,Sniper Rifle,ARC9 - MW2019,111.0,34.0,50.8,279.4,297.0,5,4.0,5.0,0.1,1,models/weapons/cod2019/c_snip_hdr.mdl,models/weapons/cod2019/w_snip_hdr.mdl
+arc9_cod2019_sn_rytec,sn,Rytec AMR,Sniper Rifle,ARC9 - MW2019,175.0,80.0,25.4,203.2,150.0,5,5.0,3.0,0.1,1,models/weapons/cod2019/c_snip_rytec.mdl,models/weapons/cod2019/w_snip_rytec.mdl
+arc9_cod2019_sn_svd,sn,Dragunov,Sniper Rifle,ARC9 - MW2019,80.0,35.0,25.4,203.2,297.0,10,8.0,3.0,0.075,1,models/weapons/cod2019/c_snip_svd.mdl,models/weapons/cod2019/w_snip_svd.mdl
