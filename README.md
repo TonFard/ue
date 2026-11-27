@@ -16,27 +16,51 @@
 
 同步方式：从当前这台开发机（或 `192.168.10.44` 上的 `E:\MyProject\TheWalkingDead`）把整个 `Content/ARC9` 目录拷到新机器的同名位置。局域网直接拷或移动硬盘都行。
 
+## 已经接进游戏的两把枪
+
+| 武器 | 类 | 弹匣 | 节奏 | 资源 |
+|---|---|---|---|---|
+| Kar98k | `BP_Kar98kWeapon`（+ 消音版） | 5 发 | 栓动，1.23 s | `/Game/Kar98kFP` |
+| M1911 | `BP_M1911Weapon` | 7 发 | 450 RPM 半自动 | `/Game/ARC9Weapons/M1911` |
+
+两把都用同一个 `AARC9Weapon` 基类（`Source/TheWalkingDead/Variant_Shooter/Weapons/ARC9Weapon.cpp`）：
+枪挂 `ik_hand_gun`，第一人称换成手臂网格，手臂动画是 ARC9 viewmodel 动画烘焙到 Mannequin 的结果，枪本身播放原生 ARC9 动画。
+
+差别在参数上：
+
+| 参数 | Kar98k | M1911 |
+|---|---|---|
+| `rig_scale` | 1.2796 | 1.2499 |
+| `cycle_time`（动作长度） | 1.2333 | 1.2333 |
+| `fire_lock_time`（多久能再开火） | -1（整段播完） | 0.1333 |
+| `reload_time` | 3.9 | 1.9 |
+| `eject_time` | 0.45 | 0.03 |
+
+`rig_scale` 是按每把枪的 ARC9 手臂长度算出来的，换枪必须重算，不能套用。
+
 ## 目录
 
 ```
 Source/TheWalkingDead/
-  Variant_Shooter/Weapons/    武器（ShooterWeapon 基类、Kar98kWeapon、Kar98kShellCasing）
+  Variant_Shooter/Weapons/    武器（ShooterWeapon 基类、ARC9Weapon 通用 ARC9 武器、ARC9ShellCasing）
   Variant_Shooter/AI/         NPC、StateTree 任务
   Variant_Horror/             恐怖变体
 Content/
   Kar98kFP/                   Kar98k 手臂烘焙动画、预览关卡、武器蓝图、VFX 材质
+  ARC9Weapons/M1911/          M1911 手臂烘焙动画、武器/弹壳/弹丸/拾取蓝图
   Variant_Shooter/            射击模板关卡与蓝图
   FirstPerson/                第一人称模板
   Weapons/ Characters/ LevelPrototyping/   模板资源
   ARC9/                       （不进仓库）转换后的 ARC9 资源
 ```
 
-## 98K 是怎么接进来的
+## 98K / M1911 是怎么接进来的
 
-- 抓取/开火/装填在 `AKar98kWeapon`（`Source/TheWalkingDead/Variant_Shooter/Weapons/Kar98kWeapon.cpp`）
-- 手臂动画是把原生 ARC9 viewmodel 动画烘焙到 Mannequin 骨架上的结果（`Content/Kar98kFP/Anims`）
-- 枪挂到 `ik_hand_gun`，缩放 1.2796，与原生 ARC9 枪械动画同帧播放
-- 拾取：`DT_WeaponData` 的 `Kar98k` 行 + `BP_Kar98kPickup`
+- 抓取/开火/装填在 `AARC9Weapon`
+- 手臂动画是把原生 ARC9 viewmodel 动画烘焙到 Mannequin 骨架上的结果（`Content/Kar98kFP/Anims`、`Content/ARC9Weapons/M1911/Anims`）
+- 枪挂到 `ik_hand_gun`，与原生 ARC9 枪械动画同帧播放
+- 拾取：`DT_WeaponData` 的 `Kar98k` / `M1911` 行 + 对应的 `BP_*Pickup`，都摆在 Lvl_Shooter 出生点旁边
+- 烘焙工具：`C:\share\Kar98k_UE`（`fp_export.py` → `fp_bake.py` → `fp_write_anims.py`），换枪只改模型路径和动作名
 
 ## 已知待办
 

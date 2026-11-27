@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "ShooterWeapon.h"
-#include "Kar98kWeapon.generated.h"
+#include "ARC9Weapon.generated.h"
 
 class USoundBase;
 class UStaticMesh;
@@ -16,7 +16,7 @@ class USkeletalMeshComponent;
 
 /** One scheduled foley event, timed from the start of the reload animation */
 USTRUCT(BlueprintType)
-struct FKar98kSoundEvent
+struct FARC9SoundEvent
 {
 	GENERATED_BODY()
 
@@ -39,7 +39,7 @@ struct FKar98kSoundEvent
 
 /** What the weapon is currently doing. Only Idle can fire. */
 UENUM(BlueprintType)
-enum class EKar98kState : uint8
+enum class EARC9ActionState : uint8
 {
 	Idle,
 	Cycling,
@@ -47,21 +47,22 @@ enum class EKar98kState : uint8
 };
 
 /**
- *  Bolt action Kar98k.
+ *  Data driven ARC9 viewmodel weapon (bolt action, semi auto pistol, ...).
  *  Uses the native ARC9 viewmodel: the gun mesh (and its own anim sequences) is attached to the
  *  character's ik_hand_gun bone, and the first person character plays the arm animations baked onto
  *  the UE Mannequin so the hands stay on the gun.
- *  Fire -> work the bolt -> 5 round clip -> reload.
+ *  Fire -> play the action animation -> the trigger is live again after FireLockTime (or the whole
+ *  animation for bolt action weapons) -> reload when the clip runs dry.
  */
 UCLASS()
-class THEWALKINGDEAD_API AKar98kWeapon : public AShooterWeapon
+class THEWALKINGDEAD_API AARC9Weapon : public AShooterWeapon
 {
 	GENERATED_BODY()
 
 public:
 
 	/** Constructor */
-	AKar98kWeapon();
+	AARC9Weapon();
 
 	/** Re-applies the first person rig and the idle pose */
 	virtual void ActivateWeapon(const FName& OwnerTag) override;
@@ -76,16 +77,16 @@ public:
 	virtual void StopFiring() override;
 
 	/** Turns the suppressor on or off (changes sounds and the muzzle flash) */
-	UFUNCTION(BlueprintCallable, Category="Kar98k")
+	UFUNCTION(BlueprintCallable, Category="ARC9")
 	void SetSuppressed(bool bInSuppressed);
 
 	/** Is the suppressor fitted? */
-	UFUNCTION(BlueprintPure, Category="Kar98k")
+	UFUNCTION(BlueprintPure, Category="ARC9")
 	bool IsSuppressed() const { return bSuppressed; }
 
 	/** Current state of the action */
-	UFUNCTION(BlueprintPure, Category="Kar98k")
-	EKar98kState GetActionState() const { return State; }
+	UFUNCTION(BlueprintPure, Category="ARC9")
+	EARC9ActionState GetActionState() const { return State; }
 
 protected:
 
@@ -131,8 +132,11 @@ protected:
 	/** Starts the bolt cycle, wants the trigger held or not */
 	void StartCycle();
 
-	/** Bolt cycle finished */
+	/** Action animation finished */
 	void FinishCycle();
+
+	/** Re-enables the trigger while the recoil animation keeps playing */
+	void UnlockFiring();
 
 	/** Starts the reload sequence */
 	void StartReload();
@@ -144,10 +148,10 @@ protected:
 	void EjectCasing();
 
 	/** Plays one scheduled sound from a list */
-	void PlaySoundEvent(const FKar98kSoundEvent& Event);
+	void PlaySoundEvent(const FARC9SoundEvent& Event);
 
 	/** Schedules one foley event */
-	void ScheduleSound(const FKar98kSoundEvent& Event);
+	void ScheduleSound(const FARC9SoundEvent& Event);
 
 	/** Cancels every scheduled foley event */
 	void ClearSoundTimers();
@@ -156,7 +160,7 @@ protected:
 	void PlayShotFx();
 
 	/** Current state of the action */
-	EKar98kState State = EKar98kState::Idle;
+	EARC9ActionState State = EARC9ActionState::Idle;
 
 	/** Timer that ends the current action */
 	FTimerHandle ActionTimer;
@@ -164,12 +168,19 @@ protected:
 	/** Timer that ejects the casing mid-cycle */
 	FTimerHandle EjectTimer;
 
+	/** Timer that re-enables the trigger before the action animation has finished */
+	FTimerHandle FireLockTimer;
+
 	/** Timers for the scheduled foley sounds */
 	TArray<FTimerHandle> SoundTimers;
 
-	/** Seconds from trigger to the end of the bolt cycle */
+	/** Seconds from trigger to the end of the action animation */
 	UPROPERTY(EditAnywhere, Category="Timing", meta = (ClampMin = 0.1, Units = "s"))
 	float CycleTime = 1.2333f;
+
+	/** Seconds from trigger until the weapon can fire again. Negative means the whole action must finish (bolt action) */
+	UPROPERTY(EditAnywhere, Category="Timing", meta = (ClampMin = -1.0, Units = "s"))
+	float FireLockTime = -1.0f;
 
 	/** Seconds from the start of the reload to the clip being full */
 	UPROPERTY(EditAnywhere, Category="Timing", meta = (ClampMin = 0.1, Units = "s"))
@@ -186,39 +197,39 @@ protected:
 	// ---- rig properties ----
 
 	/** Arms-only mesh used for the first person character while this weapon is held */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Rig")
+	UPROPERTY(EditAnywhere, Category="ARC9|Rig")
 	TObjectPtr<USkeletalMesh> FirstPersonArmsMesh;
 
 	/** Bone the gun mesh is parented to on the character */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Rig")
+	UPROPERTY(EditAnywhere, Category="ARC9|Rig")
 	FName AttachBone = FName("ik_hand_gun");
 
 	/** Scale applied to the gun mesh, ARC9 arm to Mannequin arm */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Rig")
+	UPROPERTY(EditAnywhere, Category="ARC9|Rig")
 	float RigScale = 1.2796f;
 
 	/** Bone the flash and the projectile come from, on the gun mesh */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Rig")
+	UPROPERTY(EditAnywhere, Category="ARC9|Rig")
 	FName MuzzleBone = FName("tag_flash");
 
 	/** Bone the casing comes from, on the gun mesh */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Rig")
+	UPROPERTY(EditAnywhere, Category="ARC9|Rig")
 	FName EjectBone = FName("tag_brass");
 
 	/** Bone the suppressor mesh is parented to, on the gun mesh */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Rig")
+	UPROPERTY(EditAnywhere, Category="ARC9|Rig")
 	FName SilencerBone = FName("tag_silencer");
 
 	/** Procedural kick distance of the gun along its own -X */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Rig", meta = (ClampMin = 0.0, Units = "cm"))
+	UPROPERTY(EditAnywhere, Category="ARC9|Rig", meta = (ClampMin = 0.0, Units = "cm"))
 	float RecoilDistance = 1.6f;
 
 	/** Procedural kick pitch of the gun */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Rig")
+	UPROPERTY(EditAnywhere, Category="ARC9|Rig")
 	float RecoilPitch = 4.0f;
 
 	/** How long the procedural kick takes to settle */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Rig", meta = (ClampMin = 0.01, Units = "s"))
+	UPROPERTY(EditAnywhere, Category="ARC9|Rig", meta = (ClampMin = 0.01, Units = "s"))
 	float RecoilDuration = 0.22f;
 
 	/** Remaining kick, counted down in Tick */
@@ -227,101 +238,101 @@ protected:
 	// ---- animation properties ----
 
 	/** First person arms idle pose */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Animation")
+	UPROPERTY(EditAnywhere, Category="ARC9|Animation")
 	TObjectPtr<UAnimSequence> ArmsIdle;
 
 	/** First person arms bolt cycle */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Animation")
+	UPROPERTY(EditAnywhere, Category="ARC9|Animation")
 	TObjectPtr<UAnimSequence> ArmsCycle;
 
 	/** First person arms reload */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Animation")
+	UPROPERTY(EditAnywhere, Category="ARC9|Animation")
 	TObjectPtr<UAnimSequence> ArmsReload;
 
 	/** Gun idle pose */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Animation")
+	UPROPERTY(EditAnywhere, Category="ARC9|Animation")
 	TObjectPtr<UAnimSequence> GunIdle;
 
 	/** Gun bolt cycle */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Animation")
+	UPROPERTY(EditAnywhere, Category="ARC9|Animation")
 	TObjectPtr<UAnimSequence> GunCycle;
 
 	/** Gun reload */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Animation")
+	UPROPERTY(EditAnywhere, Category="ARC9|Animation")
 	TObjectPtr<UAnimSequence> GunReload;
 
 	/** Gun dry fire (empty click) */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Animation")
+	UPROPERTY(EditAnywhere, Category="ARC9|Animation")
 	TObjectPtr<UAnimSequence> GunDryFire;
 
 	// ---- sound properties ----
 
 	/** Uns<suppressed shot body */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Sound")
+	UPROPERTY(EditAnywhere, Category="ARC9|Sound")
 	TArray<TObjectPtr<USoundBase>> FireSounds;
 
 	/** Unsuppressed shot tail / reflection layer */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Sound")
+	UPROPERTY(EditAnywhere, Category="ARC9|Sound")
 	TArray<TObjectPtr<USoundBase>> FireTailSounds;
 
 	/** Suppressed shot body */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Sound")
+	UPROPERTY(EditAnywhere, Category="ARC9|Sound")
 	TArray<TObjectPtr<USoundBase>> SuppressedFireSounds;
 
 	/** Suppressed shot tail */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Sound")
+	UPROPERTY(EditAnywhere, Category="ARC9|Sound")
 	TArray<TObjectPtr<USoundBase>> SuppressedFireTailSounds;
 
 	/** Random pitch range for the shot */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Sound")
+	UPROPERTY(EditAnywhere, Category="ARC9|Sound")
 	FVector2D FirePitchRange = FVector2D(0.8f, 1.1f);
 
 	/** Bolt handle opening, during the cycle */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Sound")
+	UPROPERTY(EditAnywhere, Category="ARC9|Sound")
 	TObjectPtr<USoundBase> BoltOpenSound;
 
 	/** Glove / cloth during the cycle */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Sound")
+	UPROPERTY(EditAnywhere, Category="ARC9|Sound")
 	TObjectPtr<USoundBase> BoltClothSound;
 
 	/** Bolt closing, during the cycle */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Sound")
+	UPROPERTY(EditAnywhere, Category="ARC9|Sound")
 	TObjectPtr<USoundBase> BoltCloseSound;
 
 	/** Foley scheduled across the reload */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Sound")
-	TArray<FKar98kSoundEvent> ReloadSounds;
+	UPROPERTY(EditAnywhere, Category="ARC9|Sound")
+	TArray<FARC9SoundEvent> ReloadSounds;
 
 	// ---- effect properties ----
 
 	/** Muzzle flash */
-	UPROPERTY(EditAnywhere, Category="Kar98k|FX")
+	UPROPERTY(EditAnywhere, Category="ARC9|FX")
 	TObjectPtr<UNiagaraSystem> MuzzleFlashSystem;
 
 	/** Barrel smoke that hangs after the shot */
-	UPROPERTY(EditAnywhere, Category="Kar98k|FX")
+	UPROPERTY(EditAnywhere, Category="ARC9|FX")
 	TObjectPtr<UNiagaraSystem> BarrelSmokeSystem;
 
 	/** Casing actor spawned on eject */
-	UPROPERTY(EditAnywhere, Category="Kar98k|FX")
+	UPROPERTY(EditAnywhere, Category="ARC9|FX")
 	TSubclassOf<AActor> CasingClass;
 
 	/** Speed the casing is thrown at */
-	UPROPERTY(EditAnywhere, Category="Kar98k|FX", meta = (ClampMin = 0.0))
+	UPROPERTY(EditAnywhere, Category="ARC9|FX", meta = (ClampMin = 0.0))
 	float CasingSpeed = 220.0f;
 
 	// ---- attachment properties ----
 
 	/** Suppressor fitted? */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Attachments")
+	UPROPERTY(EditAnywhere, Category="ARC9|Attachments")
 	bool bSuppressed = false;
 
 	/** Suppressor mesh, parented to the SilencerBone on the gun */
-	UPROPERTY(EditAnywhere, Category="Kar98k|Attachments")
+	UPROPERTY(EditAnywhere, Category="ARC9|Attachments")
 	TObjectPtr<UStaticMesh> SuppressorMesh;
 
 	/** Optional suppressor static mesh component */
-	UPROPERTY(VisibleAnywhere, Category="Kar98k|Attachments")
+	UPROPERTY(VisibleAnywhere, Category="ARC9|Attachments")
 	TObjectPtr<UStaticMeshComponent> SuppressorComponent;
 
 	// ---- cached owner state, restored on deactivate ----

@@ -1,12 +1,12 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
-#include "Kar98kShellCasing.h"
+#include "ARC9ShellCasing.h"
 
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
 
-AKar98kShellCasing::AKar98kShellCasing()
+AARC9ShellCasing::AARC9ShellCasing()
 {
 	PrimaryActorTick.bCanEverTick = false;
 
@@ -21,7 +21,7 @@ AKar98kShellCasing::AKar98kShellCasing()
 	CasingMesh->bCastDynamicShadow = false;
 }
 
-void AKar98kShellCasing::BeginPlay()
+void AARC9ShellCasing::BeginPlay()
 {
 	Super::BeginPlay();
 
@@ -30,12 +30,12 @@ void AKar98kShellCasing::BeginPlay()
 		CasingMesh->SetStaticMesh(CasingStaticMesh);
 	}
 
-	CasingMesh->OnComponentHit.AddDynamic(this, &AKar98kShellCasing::OnCasingHit);
+	CasingMesh->OnComponentHit.AddDynamic(this, &AARC9ShellCasing::OnCasingHit);
 
 	SetLifeSpan(LifeSpanSeconds);
 }
 
-void AKar98kShellCasing::Launch(const FVector& Direction, float Speed)
+void AARC9ShellCasing::Launch(const FVector& Direction, float Speed)
 {
 	CasingMesh->SetSimulatePhysics(true);
 
@@ -47,7 +47,7 @@ void AKar98kShellCasing::Launch(const FVector& Direction, float Speed)
 		FMath::FRandRange(-400.0f, 400.0f), FMath::FRandRange(-400.0f, 400.0f)), NAME_None, false);
 }
 
-void AKar98kShellCasing::OnCasingHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit)
+void AARC9ShellCasing::OnCasingHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit)
 {
 	UWorld* World = GetWorld();
 	if (!World || BounceSounds.Num() == 0)

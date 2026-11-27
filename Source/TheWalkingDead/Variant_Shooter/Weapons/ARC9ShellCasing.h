@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "Kar98kShellCasing.generated.h"
+#include "ARC9ShellCasing.generated.h"
 
 class UStaticMesh;
 class UStaticMeshComponent;
@@ -14,14 +14,14 @@ class USoundBase;
  *  Spent rifle case. Simple physics actor: thrown out of the ejection port, tinkles when it lands.
  */
 UCLASS()
-class THEWALKINGDEAD_API AKar98kShellCasing : public AActor
+class THEWALKINGDEAD_API AARC9ShellCasing : public AActor
 {
 	GENERATED_BODY()
 
 public:
 
 	/** Constructor */
-	AKar98kShellCasing();
+	AARC9ShellCasing();
 
 	/** Throws the case in the given direction */
 	void Launch(const FVector& Direction, float Speed);

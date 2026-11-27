@@ -1,7 +1,7 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
-#include "Kar98kWeapon.h"
-#include "Kar98kShellCasing.h"
+#include "ARC9Weapon.h"
+#include "ARC9ShellCasing.h"
 #include "ShooterWeaponHolder.h"
 #include "ShooterProjectile.h"
 #include "TheWalkingDeadCharacter.h"
@@ -17,7 +17,7 @@
 #include "NiagaraSystem.h"
 #include "TimerManager.h"
 
-AKar98kWeapon::AKar98kWeapon()
+AARC9Weapon::AARC9Weapon()
 {
 	PrimaryActorTick.bCanEverTick = true;
 
@@ -46,12 +46,12 @@ AKar98kWeapon::AKar98kWeapon()
 	SuppressorComponent->SetVisibility(false);
 }
 
-void AKar98kWeapon::BeginPlay()
+void AARC9Weapon::BeginPlay()
 {
 	Super::BeginPlay();
 }
 
-void AKar98kWeapon::EndPlay(EEndPlayReason::Type EndPlayReason)
+void AARC9Weapon::EndPlay(EEndPlayReason::Type EndPlayReason)
 {
 	ClearSoundTimers();
 	RestoreFirstPersonRig();
@@ -59,7 +59,7 @@ void AKar98kWeapon::EndPlay(EEndPlayReason::Type EndPlayReason)
 	Super::EndPlay(EndPlayReason);
 }
 
-void AKar98kWeapon::ActivateWeapon(const FName& OwnerTag)
+void AARC9Weapon::ActivateWeapon(const FName& OwnerTag)
 {
 	Super::ActivateWeapon(OwnerTag);
 
@@ -68,14 +68,15 @@ void AKar98kWeapon::ActivateWeapon(const FName& OwnerTag)
 	PlayIdle();
 }
 
-void AKar98kWeapon::DeactivateWeapon()
+void AARC9Weapon::DeactivateWeapon()
 {
-	State = EKar98kState::Idle;
+	State = EARC9ActionState::Idle;
 
 	if (UWorld* World = GetWorld())
 	{
 		World->GetTimerManager().ClearTimer(ActionTimer);
 		World->GetTimerManager().ClearTimer(EjectTimer);
+		World->GetTimerManager().ClearTimer(FireLockTimer);
 	}
 	ClearSoundTimers();
 
@@ -84,7 +85,7 @@ void AKar98kWeapon::DeactivateWeapon()
 	Super::DeactivateWeapon();
 }
 
-void AKar98kWeapon::Tick(float DeltaSeconds)
+void AARC9Weapon::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 
@@ -117,7 +118,7 @@ void AKar98kWeapon::Tick(float DeltaSeconds)
 
 // ---------------------------------------------------------------- rig
 
-void AKar98kWeapon::SetupFirstPersonRig()
+void AARC9Weapon::SetupFirstPersonRig()
 {
 	ATheWalkingDeadCharacter* Character = Cast<ATheWalkingDeadCharacter>(GetOwner());
 	USkeletalMeshComponent* CharacterMesh = Character ? Character->GetFirstPersonMesh() : nullptr;
@@ -153,7 +154,7 @@ void AKar98kWeapon::SetupFirstPersonRig()
 	}
 }
 
-void AKar98kWeapon::RestoreFirstPersonRig()
+void AARC9Weapon::RestoreFirstPersonRig()
 {
 	USkeletalMeshComponent* CharacterMesh = OwnerFirstPersonMesh.Get();
 	if (!CharacterMesh)
@@ -170,7 +171,7 @@ void AKar98kWeapon::RestoreFirstPersonRig()
 	CachedOwnerAnimClass = nullptr;
 }
 
-void AKar98kWeapon::RefreshSuppressor()
+void AARC9Weapon::RefreshSuppressor()
 {
 	if (!SuppressorComponent)
 	{
@@ -194,7 +195,7 @@ void AKar98kWeapon::RefreshSuppressor()
 	}
 }
 
-void AKar98kWeapon::SetSuppressed(bool bInSuppressed)
+void AARC9Weapon::SetSuppressed(bool bInSuppressed)
 {
 	bSuppressed = bInSuppressed;
 	RefreshSuppressor();
@@ -202,7 +203,7 @@ void AKar98kWeapon::SetSuppressed(bool bInSuppressed)
 
 // ---------------------------------------------------------------- animation
 
-void AKar98kWeapon::PlayOn(USkeletalMeshComponent* Mesh, UAnimSequence* Anim, bool bLoop) const
+void AARC9Weapon::PlayOn(USkeletalMeshComponent* Mesh, UAnimSequence* Anim, bool bLoop) const
 {
 	if (!Mesh || !Anim)
 	{
@@ -213,13 +214,13 @@ void AKar98kWeapon::PlayOn(USkeletalMeshComponent* Mesh, UAnimSequence* Anim, bo
 	Mesh->PlayAnimation(Anim, bLoop);
 }
 
-void AKar98kWeapon::PlayIdle()
+void AARC9Weapon::PlayIdle()
 {
 	PlayOn(OwnerFirstPersonMesh.Get(), ArmsIdle, false);
 	PlayOn(GetFirstPersonMesh(), GunIdle, false);
 }
 
-void AKar98kWeapon::PlayAction(UAnimSequence* ArmsAnim, UAnimSequence* GunAnim)
+void AARC9Weapon::PlayAction(UAnimSequence* ArmsAnim, UAnimSequence* GunAnim)
 {
 	PlayOn(OwnerFirstPersonMesh.Get(), ArmsAnim, false);
 	PlayOn(GetFirstPersonMesh(), GunAnim, false);
@@ -227,7 +228,7 @@ void AKar98kWeapon::PlayAction(UAnimSequence* ArmsAnim, UAnimSequence* GunAnim)
 
 // ---------------------------------------------------------------- firing
 
-void AKar98kWeapon::StartFiring()
+void AARC9Weapon::StartFiring()
 {
 	bIsFiring = true;
 
@@ -237,7 +238,7 @@ void AKar98kWeapon::StartFiring()
 	}
 
 	// still working the bolt or reloading
-	if (State != EKar98kState::Idle)
+	if (State != EARC9ActionState::Idle)
 	{
 		return;
 	}
@@ -252,14 +253,14 @@ void AKar98kWeapon::StartFiring()
 	Fire();
 }
 
-void AKar98kWeapon::StopFiring()
+void AARC9Weapon::StopFiring()
 {
 	bIsFiring = false;
 }
 
-void AKar98kWeapon::Fire()
+void AARC9Weapon::Fire()
 {
-	if (!WeaponOwner || State != EKar98kState::Idle || CurrentBullets <= 0)
+	if (!WeaponOwner || State != EARC9ActionState::Idle || CurrentBullets <= 0)
 	{
 		return;
 	}
@@ -287,7 +288,7 @@ void AKar98kWeapon::Fire()
 	StartCycle();
 }
 
-void AKar98kWeapon::FireProjectile(const FVector& TargetLocation)
+void AARC9Weapon::FireProjectile(const FVector& TargetLocation)
 {
 	if (!ProjectileClass)
 	{
@@ -309,7 +310,7 @@ void AKar98kWeapon::FireProjectile(const FVector& TargetLocation)
 	}
 }
 
-void AKar98kWeapon::PlayShotFx()
+void AARC9Weapon::PlayShotFx()
 {
 	const float Pitch = FMath::FRandRange((float)FirePitchRange.X, (float)FirePitchRange.Y);
 
@@ -361,38 +362,54 @@ void AKar98kWeapon::PlayShotFx()
 
 // ---------------------------------------------------------------- action flow
 
-void AKar98kWeapon::StartCycle()
+void AARC9Weapon::StartCycle()
 {
-	State = EKar98kState::Cycling;
+	State = EARC9ActionState::Cycling;
 
 	PlayAction(ArmsCycle, GunCycle);
 
 	// bolt foley, timed like the ARC9 cycle animation
-	FKar98kSoundEvent BoltOpen;
+	FARC9SoundEvent BoltOpen;
 	BoltOpen.Sound = BoltOpenSound;
 	BoltOpen.Time = 0.22f;
 	ScheduleSound(BoltOpen);
 
-	FKar98kSoundEvent Cloth;
+	FARC9SoundEvent Cloth;
 	Cloth.Sound = BoltClothSound;
 	Cloth.Time = 0.35f;
 	ScheduleSound(Cloth);
 
-	FKar98kSoundEvent BoltClose;
+	FARC9SoundEvent BoltClose;
 	BoltClose.Sound = BoltCloseSound;
 	BoltClose.Time = 0.60f;
 	ScheduleSound(BoltClose);
 
 	// casing out of the port
-	GetWorldTimerManager().SetTimer(EjectTimer, this, &AKar98kWeapon::EjectCasing, EjectTime, false);
+	GetWorldTimerManager().SetTimer(EjectTimer, this, &AARC9Weapon::EjectCasing, EjectTime, false);
 
-	// end of the bolt action
-	GetWorldTimerManager().SetTimer(ActionTimer, this, &AKar98kWeapon::FinishCycle, FMath::Max(CycleTime, 0.1f), false);
+	// semi auto weapons can fire again before the recoil animation has played out
+	const float Lock = FireLockTime >= 0.0f ? FireLockTime : CycleTime;
+	if (Lock < CycleTime)
+	{
+		GetWorldTimerManager().SetTimer(FireLockTimer, this, &AARC9Weapon::UnlockFiring, FMath::Max(Lock, 0.01f), false);
+	}
+
+	// end of the action animation
+	GetWorldTimerManager().SetTimer(ActionTimer, this, &AARC9Weapon::FinishCycle, FMath::Max(CycleTime, 0.1f), false);
 }
 
-void AKar98kWeapon::FinishCycle()
+void AARC9Weapon::UnlockFiring()
 {
-	State = EKar98kState::Idle;
+	// the recoil animation keeps playing, the trigger is just live again
+	if (State == EARC9ActionState::Cycling)
+	{
+		State = EARC9ActionState::Idle;
+	}
+}
+
+void AARC9Weapon::FinishCycle()
+{
+	State = EARC9ActionState::Idle;
 	PlayIdle();
 
 	// out of ammo: reload on its own, the character has no reload input yet
@@ -402,28 +419,28 @@ void AKar98kWeapon::FinishCycle()
 	}
 }
 
-void AKar98kWeapon::StartReload()
+void AARC9Weapon::StartReload()
 {
-	if (!WeaponOwner || State == EKar98kState::Reloading)
+	if (!WeaponOwner || State == EARC9ActionState::Reloading)
 	{
 		return;
 	}
 
-	State = EKar98kState::Reloading;
+	State = EARC9ActionState::Reloading;
 
 	PlayAction(ArmsReload, GunReload);
 
-	for (const FKar98kSoundEvent& Event : ReloadSounds)
+	for (const FARC9SoundEvent& Event : ReloadSounds)
 	{
 		ScheduleSound(Event);
 	}
 
-	GetWorldTimerManager().SetTimer(ActionTimer, this, &AKar98kWeapon::FinishReload, FMath::Max(ReloadTime, 0.1f), false);
+	GetWorldTimerManager().SetTimer(ActionTimer, this, &AARC9Weapon::FinishReload, FMath::Max(ReloadTime, 0.1f), false);
 }
 
-void AKar98kWeapon::FinishReload()
+void AARC9Weapon::FinishReload()
 {
-	State = EKar98kState::Idle;
+	State = EARC9ActionState::Idle;
 
 	CurrentBullets = MagazineSize;
 	if (WeaponOwner)
@@ -434,7 +451,7 @@ void AKar98kWeapon::FinishReload()
 	PlayIdle();
 }
 
-void AKar98kWeapon::EjectCasing()
+void AARC9Weapon::EjectCasing()
 {
 	USkeletalMeshComponent* GunMesh = GetFirstPersonMesh();
 	if (!GunMesh || !CasingClass)
@@ -453,7 +470,7 @@ void AKar98kWeapon::EjectCasing()
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	SpawnParams.Owner = this;
 
-	AKar98kShellCasing* Casing = GetWorld()->SpawnActor<AKar98kShellCasing>(CasingClass, EjectTransform, SpawnParams);
+	AARC9ShellCasing* Casing = GetWorld()->SpawnActor<AARC9ShellCasing>(CasingClass, EjectTransform, SpawnParams);
 	if (Casing)
 	{
 		// throw it out of the right side of the gun, slightly up and back
@@ -468,7 +485,7 @@ void AKar98kWeapon::EjectCasing()
 
 // ---------------------------------------------------------------- sound helpers
 
-void AKar98kWeapon::ScheduleSound(const FKar98kSoundEvent& Event)
+void AARC9Weapon::ScheduleSound(const FARC9SoundEvent& Event)
 {
 	if (!Event.Sound)
 	{
@@ -485,7 +502,7 @@ void AKar98kWeapon::ScheduleSound(const FKar98kSoundEvent& Event)
 	SoundTimers.Add(Handle);
 }
 
-void AKar98kWeapon::PlaySoundEvent(const FKar98kSoundEvent& Event)
+void AARC9Weapon::PlaySoundEvent(const FARC9SoundEvent& Event)
 {
 	if (!Event.Sound)
 	{
@@ -496,7 +513,7 @@ void AKar98kWeapon::PlaySoundEvent(const FKar98kSoundEvent& Event)
 	UGameplayStatics::PlaySound2D(this, Event.Sound, Event.Volume, Pitch);
 }
 
-void AKar98kWeapon::ClearSoundTimers()
+void AARC9Weapon::ClearSoundTimers()
 {
 	if (UWorld* World = GetWorld())
 	{
