@@ -1,0 +1,30 @@
+# Unreal Engine generated
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+.vs/
+*.sln
+*.slnx
+*.VC.db
+*.opensdf
+*.opendb
+*.sdf
+*.suo
+*.xcodeproj
+*.xcworkspace
+.idea/
+.vscode/
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# --- ARC9 converted content (Call of Duty assets, not redistributed) ---
+# 9.4 GB, must be copied to the machine by hand. See README.
+Content/ARC9/
+
+# Local launcher config and per-machine settings
+Saved/Config/
